@@ -1,21 +1,44 @@
 
 <!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><title>JS TEST</title>
-<style>body{background:#00aa55;color:#fff;text-align:center;padding:80px 20px;font-family:Arial,sans-serif;font-size:28px;}
-h1{font-size:60px;margin:0 0 20px;}
-</style></head>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TACO TAG VR v6</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; font-family: Arial, sans-serif;
+    background: #00aa55; color: #ffffff; }
+#loader {
+    position: fixed; inset: 0; background: #00aa55; color: #fff;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 20px; z-index: 100;
+}
+#loader.hide { display: none; }
+h1 { font-size: 26px; margin-bottom: 6px; }
+#pct { font-size: 68px; font-weight: 900; margin: 8px 0; line-height: 1; }
+#bar { width: 82%; max-width: 420px; height: 28px; background: rgba(0,0,0,0.4);
+    border: 3px solid #fff; border-radius: 20px; overflow: hidden; margin: 10px 0 15px; }
+#fill { height: 100%; width: 0%; background: #ff6600; }
+#status { font-size: 15px; margin: 8px 0; padding: 8px 16px;
+    background: rgba(0,0,0,0.35); border-radius: 8px; min-height: 32px; max-width: 90%; }
+#spawn { display: none; padding: 18px 46px; font-size: 19px; font-weight: 900;
+    background: #ff5500; color: #fff; border: 4px solid #fff; border-radius: 30px;
+    cursor: pointer; margin-top: 15px; }
+#spawn:active { background: #ffaa00; }
+#debug { position: fixed; top: 6px; left: 6px; font-size: 10px;
+    background: rgba(0,0,0,0.6); color: #00ffcc; padding: 4px 8px;
+    border-radius: 4px; z-index: 999; font-family: monospace; }
+#health { display: none; position: fixed; top: 40px; left: 6px; right: 6px;
+    background: #cc0000; color: #fff; padding: 12px; border-radius: 8px;
+    font-size: 14px; z-index: 998; text-align: center; font-weight: bold; }
+#canvas-wrap { position: fixed; inset: 0; z-index: 10; }
+</style>
+</head>
 <body>
-<h1 id="h">0</h1>
-<p id="p">If this says 0, JS is NOT running</p>
-<script>
-document.getElementById('h').textContent = '10';
-document.getElementById('p').textContent = 'JS IS RUNNING! Counter:';
-var n = 10;
-setInterval(function(){
-    n++;
-    document.getElementById('h').textContent = String(n);
-}, 200);
-</script>
-</body>
-</html>
+<div id="debug">init</div>
+<div id="health">⚠ JS NOT UPDATING — BROWER BLOCKING SCRIPTS ⚠</div>
+
+<div id="loader">
+    <h1>🌮 TACO TAG VR v6</h1>
+    <di
