@@ -7,9 +7,9 @@
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         body {
-            background-color: #0a0c12;
+            background-color: #0c0f17;
             overflow: hidden;
-            font-family: sans-serif;
+            font-family: Arial, sans-serif;
             color: #fff;
         }
         #canvas-container {
@@ -17,46 +17,49 @@
             height: 100vh;
             display: block;
         }
-        #hud {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            z-index: 100;
-            background: rgba(12, 18, 28, 0.85);
-            border: 1px solid #ffaa22;
-            border-radius: 8px;
-            padding: 14px 20px;
-            max-width: 340px;
-            pointer-events: none;
-        }
-        #hud h1 { font-size: 1.1rem; color: #ffaa22; margin-bottom: 4px; }
-        #hud p { font-size: 0.78rem; color: #bbb; line-height: 1.3; }
-        #vr-btn {
+        #debug-log {
             position: fixed;
-            bottom: 40px;
+            top: 10px;
             left: 50%;
             transform: translateX(-50%);
-            padding: 18px 42px;
-            font-size: 1.3rem;
+            background: rgba(0, 0, 0, 0.85);
+            color: #00ffcc;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 14px;
+            z-index: 99999;
+            pointer-events: none;
+            border: 1px solid #00ffcc;
+            max-width: 90vw;
+            text-align: center;
+        }
+        #vr-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 20px 48px;
+            font-size: 1.4rem;
             font-weight: bold;
-            background: #ff7700;
-            color: white;
-            border: 2px solid #ffaa33;
+            background: #ff6600;
+            color: #fff;
+            border: 3px solid #ffaa33;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 30px rgba(255, 119, 0, 0.8);
-            z-index: 999999;
+            box-shadow: 0 0 35px rgba(255, 102, 0, 0.9);
+            z-index: 99999;
             display: block;
-            touch-action: manipulation;
         }
-        #vr-btn:active { background: #ffaa22; transform: translateX(-50%) scale(0.96); }
+        #vr-btn:active { background: #ff9933; }
     </style>
+    <!-- Core Three.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
+    <div id="debug-log">SYSTEM: Loading...</div>
     <div id="canvas-container"></div>
-    <button id="vr-btn">ENTER VR 🥽</button>
+    <button id="vr-btn" onclick="startVR()">ENTER VR 🥽</button>
 
-    <div id="hud">
-        <h1>🌮 TACO TAG VR</h1>
-        <p><strong>Quest / VR:</strong> Push hands into the floor to
+    <script>
+        const debug = document.getElementById('debug-log');
