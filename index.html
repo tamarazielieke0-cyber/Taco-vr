@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TACO TAG VR</title>
+    <title>TACO TAG VR // Oculus Edition</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         html, body {
             width: 100%;
             height: 100%;
-            background-color: #05070c;
+            background-color: #0b0e14;
             overflow: hidden;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
         }
         #canvas-container {
             width: 100vw;
@@ -24,43 +24,43 @@
             z-index: 1;
         }
 
-        /* --- HIGH-TECH SCI-FI LOADING SCREEN --- */
-        #loader-screen {
+        /* --- FUTURISTIC 0% -> 100% LOADER SCREEN --- */
+        #loading-screen {
             position: fixed;
             top: 0;
             left: 0;
             width: 100vw;
             height: 100vh;
-            background: radial-gradient(circle at center, #111a28 0%, #05070c 100%);
+            background: radial-gradient(circle at center, #182234 0%, #070a10 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            z-index: 99999;
+            z-index: 999999;
             cursor: pointer;
         }
-        .logo-title {
-            font-size: 2.2rem;
+        .title {
+            font-size: 2.6rem;
             font-weight: 900;
             color: #ffaa00;
-            text-shadow: 0 0 25px rgba(255, 170, 0, 0.8);
-            margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(255, 170, 0, 0.8);
             letter-spacing: 2px;
-            text-align: center;
+            margin-bottom: 6px;
         }
         .subtitle {
-            font-size: 0.95rem;
+            font-size: 1rem;
             color: #00ffcc;
             font-family: monospace;
-            margin-bottom: 35px;
+            margin-bottom: 30px;
             letter-spacing: 1px;
-            text-align: center;
         }
-        #progress-container {
+        #bar-frame {
             width: 80%;
-            max-width: 480px;
-            height: 24px;
+            max-width: 440px;
+            height: 26px;
             background: rgba(0, 0, 0, 0.7);
             border: 2px solid #00ffcc;
             border-radius: 20px;
             padding: 3px;
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.35);
+            margin-bottom: 1
