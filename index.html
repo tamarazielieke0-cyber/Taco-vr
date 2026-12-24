@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TACO TAG VR // Web Edition</title>
+    <title>TACO TAG VR</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         body {
-            background-color: #050508;
+            background-color: #0a0c12;
             overflow: hidden;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: sans-serif;
             color: #fff;
         }
         #canvas-container {
@@ -19,50 +19,44 @@
         }
         #hud {
             position: absolute;
-            top: 20px;
-            left: 20px;
+            top: 15px;
+            left: 15px;
             z-index: 100;
-            background: rgba(10, 15, 25, 0.85);
+            background: rgba(12, 18, 28, 0.85);
             border: 1px solid #ffaa22;
-            box-shadow: 0 0 20px rgba(255, 170, 34, 0.3);
             border-radius: 8px;
-            padding: 18px 24px;
+            padding: 14px 20px;
+            max-width: 340px;
             pointer-events: none;
-            backdrop-filter: blur(8px);
-            max-width: 380px;
         }
-        #hud h1 {
-            font-size: 1.3rem;
-            color: #ffaa22;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-        #hud p {
-            font-size: 0.82rem;
-            color: #ccc;
-            line-height: 1.4;
-            margin-bottom: 6px;
-        }
-        .badge {
-            display: inline-block;
-            background: #ff5500;
-            color: #fff;
-            font-size: 0.65rem;
-            font-weight: bold;
-            padding: 2px 6px;
-            border-radius: 4px;
-            vertical-align: middle;
-        }
-        #crosshair {
+        #hud h1 { font-size: 1.1rem; color: #ffaa22; margin-bottom: 4px; }
+        #hud p { font-size: 0.78rem; color: #bbb; line-height: 1.3; }
+        #vr-btn {
             position: absolute;
-            top: 50%;
+            bottom: 30px;
             left: 50%;
-            width: 6px;
-            height: 6px;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 50%;
-            transform: translate(-50
+            transform: translateX(-50%);
+            padding: 16px 36px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: #ff8800;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 136, 0, 0.6);
+            z-index: 200;
+            display: block;
+        }
+        #vr-btn:hover { background: #ffaa22; }
+    </style>
+    <!-- Rock-solid core Three.js only (no external crashing add-ons) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+    <button id="vr-btn">ENTER VR 🥽</button>
+
+    <div id="hud">
+        <h1>🌮 TACO TAG VR</h1>
+        <p><strong>VR:</strong> Click ENTER VR below. Use hands to push off the floor and
