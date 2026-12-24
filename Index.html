@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TACO TAG VR // Web Edition</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+        body {
+            background-color: #050508;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+        }
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            display: block;
+        }
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            background: rgba(10, 15, 25, 0.85);
+            border: 1px solid #ffaa22;
+            box-shadow: 0 0 20px rgba(255, 170, 34, 0.3);
+            border-radius: 8px;
+            padding: 18px 24px;
+            pointer-events: none;
+            backdrop-filter: blur(8px);
+            max-width: 380px;
+        }
+        #hud h1 {
+            font-size: 1.3rem;
+            color: #ffaa22;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        #hud p {
+            font-size: 0.82rem;
+            color: #ccc;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .badge {
+            display: inline-block;
+            background: #ff5500;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            transform: translate(-50
