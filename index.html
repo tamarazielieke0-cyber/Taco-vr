@@ -32,25 +32,25 @@
         #hud h1 { font-size: 1.1rem; color: #ffaa22; margin-bottom: 4px; }
         #hud p { font-size: 0.78rem; color: #bbb; line-height: 1.3; }
         #vr-btn {
-            position: absolute;
-            bottom: 30px;
+            position: fixed;
+            bottom: 40px;
             left: 50%;
             transform: translateX(-50%);
-            padding: 16px 36px;
-            font-size: 1.2rem;
+            padding: 18px 42px;
+            font-size: 1.3rem;
             font-weight: bold;
-            background: #ff8800;
+            background: #ff7700;
             color: white;
-            border: none;
+            border: 2px solid #ffaa33;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 25px rgba(255, 136, 0, 0.6);
-            z-index: 200;
+            box-shadow: 0 0 30px rgba(255, 119, 0, 0.8);
+            z-index: 999999;
             display: block;
+            touch-action: manipulation;
         }
-        #vr-btn:hover { background: #ffaa22; }
+        #vr-btn:active { background: #ffaa22; transform: translateX(-50%) scale(0.96); }
     </style>
-    <!-- Rock-solid core Three.js only (no external crashing add-ons) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
@@ -59,4 +59,4 @@
 
     <div id="hud">
         <h1>🌮 TACO TAG VR</h1>
-        <p><strong>VR:</strong> Click ENTER VR below. Use hands to push off the floor and
+        <p><strong>Quest / VR:</strong> Push hands into the floor to
