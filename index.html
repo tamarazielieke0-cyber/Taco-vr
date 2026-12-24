@@ -3,63 +3,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TACO TAG VR</title>
+    <title>TACO TAG VR // Oculus Web Edition</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
         body {
-            background-color: #0c0f17;
+            background-color: #07090e;
             overflow: hidden;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #fff;
         }
         #canvas-container {
             width: 100vw;
             height: 100vh;
             display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
         }
-        #debug-log {
+        #status-bar {
             position: fixed;
-            top: 10px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(0, 0, 0, 0.85);
+            background: rgba(10, 15, 25, 0.95);
             color: #00ffcc;
-            padding: 8px 16px;
-            border-radius: 6px;
+            padding: 12px 24px;
+            border-radius: 8px;
             font-family: monospace;
-            font-size: 14px;
-            z-index: 99999;
-            pointer-events: none;
-            border: 1px solid #00ffcc;
-            max-width: 90vw;
+            font-size: 15px;
+            font-weight: bold;
+            z-index: 999999;
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
             text-align: center;
+            max-width: 90vw;
+            pointer-events: none;
         }
         #vr-btn {
             position: fixed;
-            bottom: 30px;
+            bottom: 35px;
             left: 50%;
             transform: translateX(-50%);
-            padding: 20px 48px;
-            font-size: 1.4rem;
-            font-weight: bold;
-            background: #ff6600;
-            color: #fff;
-            border: 3px solid #ffaa33;
+            padding: 22px 55px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            background: #ff5500;
+            color: #ffffff;
+            border: 3px solid #ffaa00;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 0 35px rgba(255, 102, 0, 0.9);
-            z-index: 99999;
+            box-shadow: 0 0 40px rgba(255, 85, 0, 0.85);
+            z-index: 999999;
             display: block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: pulse 1.6s infinite;
         }
-        #vr-btn:active { background: #ff9933; }
-    </style>
-    <!-- Core Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-</head>
-<body>
-    <div id="debug-log">SYSTEM: Loading...</div>
-    <div id="canvas-container"></div>
-    <button id="vr-btn" onclick="startVR()">ENTER VR 🥽</button>
-
-    <script>
-        const debug = document.getElementById('debug-log');
+        @keyframes pulse {
+            0% { transf
